@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContactHub | Contact Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>Contact<span class="brand-light">Hub</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="allContactsNav"><span>▦</span> All Contacts <span class="nav-count" id="navCount">0</span></button>
+      <div class="side-tip">
+        <div class="tip-icon">✦</div>
+        <h3>Your contacts,<br>all in one place.</h3>
+        <p>Keep your important people organized and easy to find.</p>
+      </div>
+      <div class="sidebar-footer">CONTACTHUB <span>·</span> PERSONAL DIRECTORY</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL DIRECTORY</p>
+          <h1>Contacts</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-outline" id="importBtn">⇧ <span>Import JSON</span></button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <button type="button" class="btn btn-primary" id="addContactBtn">＋ <span>Add contact</span></button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <h2>Stay connected.</h2>
+          <p>Your people, organized beautifully.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><span>●</span><span>●</span><span>●</span><b>♡</b></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">♧</div><div><p>Total contacts</p><strong id="totalStat">0</strong></div></article>
+        <article class="stat-card"><div class="stat-icon orange">✉</div><div><p>With email</p><strong id="emailStat">0</strong></div></article>
+        <article class="stat-card"><div class="stat-icon green">☎</div><div><p>With phone</p><strong id="phoneStat">0</strong></div></article>
+      </section>
+
+      <section class="contacts-section">
+        <div class="section-heading">
+          <div><h2>All contacts <span id="headingCount">0</span></h2><p>Manage and find the people in your network.</p></div>
+          <button class="btn btn-text" id="exportBtn">⇩ Export JSON</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name, email or phone..."></label>
+          <select id="sortSelect" aria-label="Sort contacts">
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="newest">Sort: Recently added</option>
+            <option value="oldest">Sort: Oldest first</option>
+          </select>
+        </div>
+        <div class="contact-grid" id="contactGrid"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">♧</div>
+          <h3>No contacts found</h3>
+          <p>Add your first contact or try a different search.</p>
+          <button class="btn btn-primary" id="emptyAddBtn">＋ Add your first contact</button>
+        </div>
+      </section>
+      <footer>Made to keep your connections close. <span>ContactHub</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">CONTACT DETAILS</p><h2 id="modalTitle">Add new contact</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="contactForm">
+        <input type="hidden" id="contactId">
+        <div class="avatar-preview" id="avatarPreview">?</div>
+        <p class="avatar-help">Your avatar is generated automatically from the contact's name.</p>
+        <div class="form-grid">
+          <label class="full">Full name <span>*</span><input id="nameInput" type="text" placeholder="e.g. Alex Morgan" required maxlength="70"></label>
+          <label>Email address<input id="emailInput" type="email" placeholder="alex@example.com"></label>
+          <label>Phone number<input id="phoneInput" type="tel" placeholder="+91 98765 43210"></label>
+          <label class="full">Company / Organization<input id="companyInput" type="text" placeholder="Company name"></label>
+          <label class="full">Notes<textarea id="notesInput" rows="3" placeholder="Add a note about this contact..."></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save contact</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
